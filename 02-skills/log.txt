@@ -1,0 +1,14 @@
+$ python3 agent.py 'Phân loại lỗi: logo méo' 
+CALL bug-labeler | loaded bug-labeler/SKILL.md
+CHECK 1 {"label": "UI"} => OK
+OUTPUT {"label": "UI"}
+$ python3 agent.py 'Phân loại lỗi: logo méo' --fault
+CALL bug-labeler | loaded bug-labeler/SKILL.md
+CHECK 1 {"type": "UI"} => Expected one label: UI, FUNC, PERF or UNKNOWN
+CHECK 2 {"label": "UI"} => OK
+OUTPUT {"label": "UI"}
+$ python3 agent.py 'Phân loại lỗi: logo méo' --twice
+CALL bug-labeler | loaded bug-labeler/SKILL.md
+CHECK 1 {"type": "UI"} => Expected one label: UI, FUNC, PERF or UNKNOWN
+CHECK 2 {"type": "UI"} => Expected one label: UI, FUNC, PERF or UNKNOWN
+STOP | manual review
