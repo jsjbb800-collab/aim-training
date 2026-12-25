@@ -1,0 +1,9 @@
+1 metadata ['name: bug-labeler', 'description: "Gán một nhãn JSON cho báo lỗi tiếng Việt. Dùng khi người dùng yêu cầu phân loại, gán nhãn, xếp loại hoặc triage một ticket có nội dung sau dấu hai chấm. Không dùng để dịch, giải thích, sửa code hay tự cập nhật ticket."']
+SKIP
+1 metadata ['name: bug-labeler', 'description: "Gán một nhãn JSON cho báo lỗi tiếng Việt. Dùng khi người dùng yêu cầu phân loại, gán nhãn, xếp loại hoặc triage một ticket có nội dung sau dấu hai chấm. Không dùng để dịch, giải thích, sửa code hay tự cập nhật ticket."']
+2 body 827 characters
+3 labels.md 426 characters + scripts/check.py
+CALL bug-labeler | loaded bug-labeler/SKILL.md
+CHECK 1 {"label": "UI"} => OK
+OUTPUT {"label": "UI"}
+SKILL.md lines 17

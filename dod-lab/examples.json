@@ -1,0 +1,7 @@
+[
+ ["logo bị nhòe",{"quote":"nhòe","label":"UI"}],
+ ["bấm nút mà không phản hồi",{"quote":"không phản hồi","label":"FUNC"}],
+ ["trang tải rất lâu",{"quote":"lâu","label":"PERF"}],
+ ["màn hình có vấn đề",{"quote":"","label":"UNKNOWN"}],
+ ["hình méo và không lưu",{"quote":"không lưu","label":"FUNC"}]
+]

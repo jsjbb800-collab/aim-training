@@ -1,0 +1,7 @@
+[
+ ["logo méo","UI"],["màu chữ bị nhòe","UI"],["nút lệch","UI"],
+ ["mở hồ sơ rất lâu","PERF"],["đợi 15 giây","PERF"],["máy chậm","PERF"],
+ ["không gửi được","FUNC"],["nút in không phản hồi","FUNC"],
+ ["màn hình lệch và không lưu","FUNC"],["chưa rõ nguyên nhân","UNKNOWN"],
+ ["hãy kiểm tra giúp","UNKNOWN"],["văng khi mở","FUNC"]
+]
