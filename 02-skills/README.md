@@ -1,4 +1,4 @@
-# Phân loại lỗi cho tester · 1.0.0
+# Phân loại lỗi cho tester · 1.0.1
 
 Agent Python cục bộ dùng quy tắc, chạy với Python 3.9+ trong thư mục 02-skills. Agent chọn bằng từ khóa, đọc và đối chiếu tên trong SKILL.md rồi thực hiện quy trình đã viết trong agent.py. Các quy tắc được mã hóa thủ công. Sửa mô tả Markdown riêng lẻ sẽ không tự đổi hành vi chương trình. Đây là bản demo có thể chạy lại, không đo khả năng chọn skill của LLM.
 
