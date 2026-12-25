@@ -4,7 +4,7 @@ Agent Python cục bộ dùng quy tắc, chạy với Python 3.9+ trong thư m�
 
 ## S01 · Đóng gói
 
-Mở [thư mục skill](bug-labeler/) và [ảnh lần chạy](bug-labeler/run.png). Dùng lệnh sau để thử.
+Mở [thư mục skill](bug-labeler/) và [ảnh lần chạy](bug-labeler/run.jpg). Dùng lệnh sau để thử.
 
 ```sh
 python3 agent.py 'Phân loại lỗi: logo méo'
