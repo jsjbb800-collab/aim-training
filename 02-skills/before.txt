@@ -1,0 +1,4 @@
+trang không chậm UNKNOWN OUTPUT {"label": "PERF"} FAIL
+không chậm nhưng logo méo UI OUTPUT {"label": "PERF"} FAIL
+trang chậm PERF OUTPUT {"label": "PERF"} PASS
+không lưu được FUNC OUTPUT {"label": "FUNC"} PASS
