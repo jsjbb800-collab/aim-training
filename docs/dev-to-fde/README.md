@@ -1,3 +1,5 @@
+**[Học lại từng bài đã nộp · P01–P03, S01–S07 và DoD](../bai-hoc/README.md)**
+
 <strong>DEV → FORWARD DEPLOYED ENGINEER</strong><br><h1>Từ lời khách hàng<br>đến bản chạy thử</h1><p>Khách nói “Bên anh muốn AI tự xử lý đơn hàng”. Bạn có 5 ngày để tìm điểm nghẽn, tích hợp hệ thống và chứng minh giá trị.</p>
 
 <strong>HỒ SƠ DỰ ÁN GIẢ ĐỊNH</strong><br><h2>Điều gì đang tốn thời gian?</h2><p>Nhân viên phải tra đơn ở hai hệ thống rồi tự soạn câu trả lời. Đơn vị vận chuyển cập nhật chậm. Một lần trả lời sai ngày giao có thể khiến khách nghỉ làm để chờ hàng.</p>
