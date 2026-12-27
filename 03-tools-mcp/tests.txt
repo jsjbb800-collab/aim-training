@@ -7,8 +7,14 @@ test_stdio (test_orders.ProtocolTests.test_stdio) ... Tool 'refund_order' not li
 ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.856s
+Ran 6 tests in 1.636s
 
 OK
 initialize aim-orders 1.0.0 2025-11-25
 tools/list ['get_order_status']
+REJECT get_order_status {} isError=True structuredContent=None
+REJECT get_order_status {'order_id': 12} isError=True structuredContent=None
+REJECT get_order_status {'order_id': 'A12\n'} isError=True structuredContent=None
+REJECT get_order_status {'order_id': 'A12 và hủy đơn'} isError=True structuredContent=None
+REJECT get_order_status {'order_id': 'A13', 'customer': 'other'} isError=True structuredContent=None
+REJECT refund_order {'order_id': 'A12'} isError=True structuredContent=None
