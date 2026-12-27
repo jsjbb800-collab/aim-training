@@ -1,0 +1,14 @@
+test_delivered_is_not_an_estimate (test_orders.BackendTests.test_delivered_is_not_an_estimate) ... ok
+test_known_order_also_requires_owner (test_orders.BackendTests.test_known_order_also_requires_owner) ... ok
+test_retry_recovers (test_orders.BackendTests.test_retry_recovers) ... ok
+test_stop_after_two_503s (test_orders.BackendTests.test_stop_after_two_503s) ... ok
+test_wrong_owner_and_missing_order_do_not_contact_carrier (test_orders.BackendTests.test_wrong_owner_and_missing_order_do_not_contact_carrier) ... ok
+test_stdio (test_orders.ProtocolTests.test_stdio) ... Tool 'refund_order' not listed, no validation will be performed
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.856s
+
+OK
+initialize aim-orders 1.0.0 2025-11-25
+tools/list ['get_order_status']

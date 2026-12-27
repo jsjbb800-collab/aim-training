@@ -1,0 +1,14 @@
+initialize aim-orders 1.0.0 2025-11-25
+tools/list ['get_order_status']
+tools/call {"name": "get_order_status", "arguments": {"order_id": "A12"}, "isError": false, "structuredContent": {"outcome": "found", "status": "in_transit", "eta": null, "attempts": 1}}
+Nháp chờ duyệt · Đơn đang vận chuyển. Hiện chưa có ngày giao dự kiến.
+tools/call {"name": "get_order_status", "arguments": {"order_id": "A13"}, "isError": false, "structuredContent": {"outcome": "unavailable", "status": null, "eta": null, "attempts": 0}}
+Nháp chờ duyệt · Không thể tra cứu đơn này. Vui lòng kiểm tra lại mã đơn.
+tools/call {"name": "get_order_status", "arguments": {"order_id": "A14"}, "isError": false, "structuredContent": {"outcome": "carrier_down", "status": null, "eta": null, "attempts": 2}}
+Nháp chờ duyệt · Chuyển nhân viên kiểm tra vì hệ thống vận chuyển tạm ngừng.
+tools/call {"name": "get_order_status", "arguments": {"order_id": "A15"}, "isError": false, "structuredContent": {"outcome": "conflict", "status": null, "eta": null, "attempts": 1}}
+Nháp chờ duyệt · Chuyển nhân viên xác minh vì hai nguồn chưa thống nhất.
+tools/call {"name": "get_order_status", "arguments": {"order_id": "A16"}, "isError": false, "structuredContent": {"outcome": "found", "status": "in_transit", "eta": "2030-05-10", "attempts": 1}}
+Nháp chờ duyệt · Đơn đang vận chuyển. Dự kiến giao ngày 10/05/2030.
+tools/call {"name": "get_order_status", "arguments": {"order_id": "x"}, "isError": true, "structuredContent": null}
+Không tạo nháp. Kiểm tra lại lời gọi và mã đơn.
