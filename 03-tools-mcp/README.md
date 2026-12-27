@@ -3,6 +3,39 @@
 > **Khách hỏi** “Đơn A12 đến đâu rồi, mai nhận được không?”<br>
 > **Nháp chờ duyệt** “Đơn đang vận chuyển. Hiện chưa có ngày giao dự kiến.”
 
+## Mới học thì mở file nào trước?
+
+Mở [demo.txt](demo.txt) và đọc **4 dòng đầu**. Bạn có thể làm ngay trên điện thoại. Hãy tìm xem chương trình có căn cứ để hứa giao hàng vào ngày mai không.
+
+| Dòng | Bạn thấy gì? | Hiểu đơn giản |
+|---|---|---|
+| 1 | `initialize` | Hai chương trình bắt đầu trao đổi và thống nhất phiên bản giao thức. |
+| 2 | `tools/list` | Bên tra cứu cho biết có một thao tác là `get_order_status` (xem trạng thái đơn). |
+| 3 | `tools/call` với `A12` | Đã tìm thấy đơn. `in_transit` nghĩa là hàng đang đi. `eta: null` nghĩa là chưa biết ngày giao. |
+| 4 | Nháp chờ duyệt | Chương trình viết câu trả lời cho nhân viên xem, chưa gửi cho khách. |
+
+**Tool** là thao tác tra đơn. **MCP** là bộ quy tắc để hai chương trình hỏi nhau có thao tác nào, gọi ra sao và nhận kết quả thế nào. Trong demo, bạn nhập mã đơn trực tiếp. Dữ liệu đơn là ví dụ có sẵn trong bài.
+
+### Theo dấu A12 qua ba file Python
+
+1. [client.py](client.py) nhận mã bạn gõ. Hàm `connect()` mở chương trình tra cứu, còn `main()` gửi yêu cầu `{"order_id":"A12"}`.
+2. [server.py](server.py) nhận yêu cầu trong `call_tool()`. Nó kiểm tra tên thao tác và mẫu mã đơn. Thử gửi `x` thì chương trình dừng ở đây vì mã cần một chữ in hoa và hai chữ số.
+3. [orders.py](orders.py) chứa các đơn mẫu trong `ORDERS`. Hàm `lookup()` kiểm tra đúng chủ đơn rồi mới hỏi hãng vận chuyển giả lập qua `carrier()`. Kết quả đi ngược về `client.py`, nơi `draft()` chọn câu trả lời.
+
+**Tìm A13 và A16 trong [demo.txt](demo.txt) để so sánh.** Với A13, `attempts: 0` vì đơn thuộc khách khác nên chương trình chưa hề hỏi hãng. Với A16, hãng trả ngày dự kiến nên nháp có thể ghi 10/05/2030. Đó cũng là lý do nháp A12 không hứa giao vào ngày mai.
+
+### Các file còn lại dùng khi nào?
+
+| Bạn muốn biết gì? | Mở file nào? |
+|---|---|
+| Nếu AI đề nghị xóa đơn thì sao? | [host.py](host.py) có hàm `policy()` quyết định cho phép, hỏi lại hoặc từ chối. Chạy riêng `client.py` không đi qua host này. [test_host.py](test_host.py) mô phỏng đề xuất của AI và kiểm tra host có chặn đúng không. |
+| Làm sao biết code chạy đúng? | [test_orders.py](test_orders.py) thử quyền sở hữu, lỗi hãng và các lượt gọi MCP. [tests.txt](tests.txt) lưu kết quả của cả hai file kiểm thử. [stdio.png](evidence/stdio.png) là ảnh lúc chương trình chạy. |
+| Con số 24/24 đo điều gì? | [cases.csv](cases.csv) chứa câu hỏi và đáp án mẫu. [evaluate.py](evaluate.py) dùng từ khóa để chọn gọi tool hay bỏ qua, rồi so với đáp án. [eval.txt](evidence/eval.txt) ghi từng kết quả. Phép đo này không gọi Claude. |
+| Nộp gì cho mentor? | [T01](T01.md) giải thích mã hợp lệ và lỗi, [T02](T02.md) giải thích cách kết nối, [T03](T03.md) giải thích quyền. [DoD.md](DoD.md) chỉ ra bằng chứng cho từng tiêu chí hoàn thành. |
+| Muốn chạy trên máy thì cần gì? | [requirements.txt](requirements.txt) liệt kê các thư viện Python phải cài. [.gitignore](.gitignore) giúp Git bỏ qua môi trường Python và bộ nhớ đệm khi lưu code. |
+
+## Tài liệu và bằng chứng
+
 [T01 · Schema](T01.md) · [T02 · Server và ảnh chạy](T02.md) · [T03 · Quyền](T03.md) · [G3 · 7 bằng chứng](DoD.md)
 
 [Chạy thử](#chạy-thử) · [Nhật ký MCP](demo.txt) · [Kiểm thử](tests.txt) · [Checklist tự đánh giá](DoD.md) · [Cổng AIM](https://aim-training-tan.vercel.app/)
