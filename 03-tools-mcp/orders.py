@@ -1,5 +1,7 @@
 """Read-only order lookup. All customers, orders and carrier responses are fixtures."""
 
+import random
+import time
 from dataclasses import dataclass
 from datetime import date
 from typing import Literal
@@ -37,7 +39,10 @@ ORDERS = {
 
 
 class CarrierUnavailable(Exception):
-    """Simulated HTTP 503."""
+    """Simulated HTTP 503 with optional retry delay in seconds."""
+
+    def __init__(self, retry_after=0):
+        self.retry_after = retry_after
 
 
 def carrier(order_id: str) -> tuple[str, date | None]:
@@ -54,8 +59,12 @@ def lookup(request: Lookup, *, customer: str, read=carrier) -> Result:
     for attempt in (1, 2):
         try:
             status, eta = read(request.order_id)
-        except CarrierUnavailable:
-            continue
+        except CarrierUnavailable as exc:
+            if attempt == 1 and exc.retry_after <= 1:
+                delay = 0.05 * 2 ** (attempt - 1) + random.uniform(0, 0.02)
+                time.sleep(max(exc.retry_after, delay))
+                continue
+            return Result(outcome="carrier_down", attempts=attempt)
         if status != order.crm_status:
             return Result(outcome="conflict", attempts=attempt)
         return Result(outcome="found", status=status, eta=eta, attempts=attempt)

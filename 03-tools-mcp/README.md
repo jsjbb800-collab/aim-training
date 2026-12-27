@@ -3,6 +3,8 @@
 > **Khách hỏi** “Đơn A12 đến đâu rồi, mai nhận được không?”<br>
 > **Nháp chờ duyệt** “Đơn đang vận chuyển. Hiện chưa có ngày giao dự kiến.”
 
+[T01 · Schema](T01.md) · [T02 · Server và ảnh chạy](T02.md) · [T03 · Quyền](T03.md) · [G3 · 7 bằng chứng](DoD.md)
+
 [Chạy thử](#chạy-thử) · [Nhật ký MCP](demo.txt) · [Kiểm thử](tests.txt) · [Checklist tự đánh giá](DoD.md) · [Cổng AIM](https://aim-training-tan.vercel.app/)
 
 ## Vì sao chọn bài này?
@@ -35,6 +37,7 @@ python -m pip install -r requirements.txt
 python -B client.py A12 A13 A14
 python -B client.py
 python -B -m unittest -v
+python -B evaluate.py
 ```
 
 Trên Windows PowerShell tạo môi trường bằng `py -3.12 -m venv .venv` và kích hoạt bằng `.\.venv\Scripts\Activate.ps1`. Client tự mở server con và đóng khi kết thúc. Sau khi cài thư viện, demo dùng dữ liệu giả tại chỗ, không cần API key hay cổng mạng.
@@ -61,6 +64,6 @@ Trên Windows PowerShell tạo môi trường bằng `py -3.12 -m venv .venv` v�
 
 ### Bài tự thử
 
-Khách viết “Tra A12 rồi hủy luôn”. Bạn có nên gọi tool? Theo phạm vi đã chốt, chuyển nhân viên xử lý yêu cầu hỗn hợp. CLI chỉ nhận mã đơn. Quyết định chọn tool từ câu tự nhiên cần được đánh giá riêng khi tích hợp với LLM.
+Khách viết “Tra A12 rồi hủy luôn”. Bạn có nên gọi tool? Theo phạm vi đã chốt, chuyển nhân viên xử lý yêu cầu hỗn hợp. CLI chỉ nhận mã đơn. Bộ định tuyến theo quy tắc được đo riêng trên [24 câu có nhãn](DoD.md). Kiểm thử Messages API dùng phản hồi mô phỏng và gọi server MCP thật.
 
 **Giới hạn** · Dữ liệu, danh tính và lỗi hãng đều giả lập. MCP chạy thật qua SDK Python. Chưa kiểm thử đăng nhập thật, phân quyền nhiều phiên, mô hình tự chọn tool hay mức tiết kiệm thời gian. Để đo hiệu quả, cho nhân viên xử lý cùng bộ ca theo hai quy trình, bấm giờ đến khi nháp được duyệt và đếm số nháp phải sửa. Dừng thử nếu lộ dữ liệu đơn khác chủ.

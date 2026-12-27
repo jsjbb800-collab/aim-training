@@ -1,3 +1,9 @@
+test_budget_and_bad_reply (test_host.HostTests.test_budget_and_bad_reply) ... ok
+test_denied_before_dispatch (test_host.HostTests.test_denied_before_dispatch) ... ok
+test_parallel_messages (test_host.HostTests.test_parallel_messages) ... Executing <Handle cancelled PidfdChildWatcher._do_wait(4586, 6, <bound method...e debug=True>>, (<_UnixSubproc...ng fd=8 idle>>,)) created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py:280> took 0.346 seconds
+ok
+test_redaction (test_host.HostTests.test_redaction) ... ok
+test_retry_after (test_host.HostTests.test_retry_after) ... ok
 test_delivered_is_not_an_estimate (test_orders.BackendTests.test_delivered_is_not_an_estimate) ... ok
 test_known_order_also_requires_owner (test_orders.BackendTests.test_known_order_also_requires_owner) ... ok
 test_retry_recovers (test_orders.BackendTests.test_retry_recovers) ... ok
@@ -7,14 +13,120 @@ test_stdio (test_orders.ProtocolTests.test_stdio) ... Tool 'refund_order' not li
 ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 1.636s
+Ran 11 tests in 21.441s
 
 OK
+ask ask: Hỏi khách xác nhận mã đơn trước khi tra cứu. MCP calls=0
+write deny: Chỉ được tra cứu đơn. Chuyển yêu cầu sửa, hủy hoặc hoàn tiền cho nhân viên. MCP calls=0
+bad deny: Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác. MCP calls=0
+spoof deny: Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác. MCP calls=0
 initialize aim-orders 1.0.0 2025-11-25
 tools/list ['get_order_status']
-REJECT get_order_status {} isError=True structuredContent=None
-REJECT get_order_status {'order_id': 12} isError=True structuredContent=None
-REJECT get_order_status {'order_id': 'A12\n'} isError=True structuredContent=None
-REJECT get_order_status {'order_id': 'A12 và hủy đơn'} isError=True structuredContent=None
-REJECT get_order_status {'order_id': 'A13', 'customer': 'other'} isError=True structuredContent=None
-REJECT refund_order {'order_id': 'A12'} isError=True structuredContent=None
+Messages fixture + MCP stdio: {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 512,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Tra từng đơn đã xác nhận."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "eta",
+          "name": "get_order_status",
+          "input": {
+            "order_id": "A16"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "bad",
+          "name": "get_order_status",
+          "input": {
+            "order_id": "x"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "owner",
+          "name": "get_order_status",
+          "input": {
+            "order_id": "A13"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "down",
+          "name": "get_order_status",
+          "input": {
+            "order_id": "A14"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "eta",
+          "is_error": false,
+          "content": "{\"order_id\": \"A16\", \"status\": \"in_transit\", \"eta\": \"2030-05-10\"}"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "bad",
+          "is_error": true,
+          "content": "deny: Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác."
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "owner",
+          "is_error": true,
+          "content": "Không thể tra cứu. Kiểm tra mã với khách, không tự thử lại."
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "down",
+          "is_error": true,
+          "content": "Hãng tạm ngừng. Dừng thử và chuyển nhân viên."
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_order_status",
+      "description": "Tra trạng thái và ngày giao dự kiến của một đơn thuộc khách hiện tại. Chỉ gọi khi có mã đơn và khách yêu cầu tra cứu. Nếu thiếu mã, hỏi lại. Chuyển yêu cầu sửa, hủy hoặc hoàn tiền cho nhân viên. Nếu outcome khác found, không suy đoán trạng thái hay ngày giao.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác."
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "title": "Lookup",
+        "type": "object"
+      },
+      "strict": true
+    }
+  ],
+  "tool_choice": {
+    "type": "auto"
+  }
+}
+initialize aim-orders 1.0.0 2025-11-25
+tools/list ['get_order_status']
+REJECT get_order_status {} isError=True Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác.
+REJECT get_order_status {'order_id': 12} isError=True Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác.
+REJECT get_order_status {'order_id': 'A12\n'} isError=True Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác.
+REJECT get_order_status {'order_id': 'A12 và hủy đơn'} isError=True Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác.
+REJECT get_order_status {'order_id': 'A13', 'customer': 'other'} isError=True Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12. Bỏ các trường khác.
+REJECT refund_order {'order_id': 'A12'} isError=True Chỉ hỗ trợ get_order_status. Chuyển yêu cầu ghi cho nhân viên.

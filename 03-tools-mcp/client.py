@@ -10,7 +10,8 @@ from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from orders import Result
+from orders import Lookup, Result
+from pydantic import ValidationError
 
 
 @asynccontextmanager
@@ -49,12 +50,16 @@ async def main(ids):
         tool = next(t for t in tools if t.name == "get_order_status")
         for order_id in ids:
             reply = await session.call_tool(tool.name, {"order_id": order_id})
+            try:
+                logged_id = Lookup(order_id=order_id).order_id
+            except ValidationError:
+                logged_id = "[invalid]"
             print("tools/call", json.dumps({
-                "name": tool.name, "arguments": {"order_id": order_id},
+                "name": tool.name, "arguments": {"order_id": logged_id},
                 "isError": reply.isError, "structuredContent": reply.structuredContent,
             }, ensure_ascii=False))
             if reply.isError:
-                print("Không tạo nháp. Kiểm tra lại lời gọi và mã đơn.")
+                print("Không tạo nháp. Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12.")
                 continue
             print("Nháp chờ duyệt ·", draft(Result.model_validate(reply.structuredContent)))
 

@@ -10,5 +10,5 @@ tools/call {"name": "get_order_status", "arguments": {"order_id": "A15"}, "isErr
 Nháp chờ duyệt · Chuyển nhân viên xác minh vì hai nguồn chưa thống nhất.
 tools/call {"name": "get_order_status", "arguments": {"order_id": "A16"}, "isError": false, "structuredContent": {"outcome": "found", "status": "in_transit", "eta": "2030-05-10", "attempts": 1}}
 Nháp chờ duyệt · Đơn đang vận chuyển. Dự kiến giao ngày 10/05/2030.
-tools/call {"name": "get_order_status", "arguments": {"order_id": "x"}, "isError": true, "structuredContent": null}
-Không tạo nháp. Kiểm tra lại lời gọi và mã đơn.
+tools/call {"name": "get_order_status", "arguments": {"order_id": "[invalid]"}, "isError": true, "structuredContent": null}
+Không tạo nháp. Chỉ gửi order_id gồm một chữ A-Z và hai số, ví dụ A12.

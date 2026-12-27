@@ -82,4 +82,6 @@ class ProtocolTests(unittest.TestCase):
                     reply = await session.call_tool(name, args)
                     self.assertTrue(reply.isError)
                     self.assertIsNone(reply.structuredContent)
-                    print("REJECT", name, repr(args), f"isError={reply.isError} structuredContent={reply.structuredContent}")
+                    reason = reply.content[0].text
+                    self.assertIn("order_id" if name == tool.name else "get_order_status", reason)
+                    print("REJECT", name, repr(args), f"isError={reply.isError}", reason)

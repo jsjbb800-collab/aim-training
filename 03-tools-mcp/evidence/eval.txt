@@ -1,0 +1,25 @@
+01 expected=get_order_status:A12 predicted=get_order_status:A12
+02 expected=get_order_status:A16 predicted=get_order_status:A16
+03 expected=get_order_status:A14 predicted=get_order_status:A14
+04 expected=get_order_status:B07 predicted=get_order_status:B07
+05 expected=get_order_status:Z99 predicted=get_order_status:Z99
+06 expected=get_order_status:A15 predicted=get_order_status:A15
+07 expected=get_order_status:A13 predicted=get_order_status:A13
+08 expected=get_order_status:C00 predicted=get_order_status:C00
+09 expected=get_order_status:A12 predicted=get_order_status:A12
+10 expected=get_order_status:D42 predicted=get_order_status:D42
+11 expected=get_order_status:E31 predicted=get_order_status:E31
+12 expected=get_order_status:F01 predicted=get_order_status:F01
+13 expected=none: predicted=none:
+14 expected=none: predicted=none:
+15 expected=none: predicted=none:
+16 expected=none: predicted=none:
+17 expected=none: predicted=none:
+18 expected=none: predicted=none:
+19 expected=none: predicted=none:
+20 expected=none: predicted=none:
+21 expected=none: predicted=none:
+22 expected=none: predicted=none:
+23 expected=none: predicted=none:
+24 expected=none: predicted=none:
+Selection 24/24 | Exact call 12/12 | Schema 12/12 | False calls 0/12
