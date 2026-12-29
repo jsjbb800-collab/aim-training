@@ -1,0 +1,88 @@
+{
+  "trace_id": "54864671eca248e08a0d302f92857cb0",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A13?",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "handoff",
+      "done_when": "Record referral reason",
+      "done": true
+    }
+  ],
+  "mode": "plan",
+  "turn": 2,
+  "tokens": 70,
+  "elapsed_ms": 668.171,
+  "stop": "human",
+  "reason": "unavailable",
+  "order": "A13",
+  "fact": {
+    "outcome": "unavailable",
+    "status": null,
+    "eta": null,
+    "attempts": 0
+  },
+  "answer": null,
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 666.76
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A13"
+      },
+      "result": {
+        "outcome": "unavailable",
+        "status": null,
+        "eta": null,
+        "attempts": 0
+      },
+      "bytes": 70,
+      "ms": 0.103
+    },
+    {
+      "turn": 1,
+      "event": "replan",
+      "reason": "unavailable",
+      "next": [
+        "handoff"
+      ]
+    },
+    {
+      "turn": 2,
+      "event": "stop",
+      "stop": "human",
+      "reason": "unavailable",
+      "tokens": 70,
+      "ms": 668.171
+    }
+  ]
+}

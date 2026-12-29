@@ -1,0 +1,115 @@
+{
+  "trace_id": "fc7532e5c6a04e73b26ed9d98ad7c56c",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A12?",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "seed": 73,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "verify",
+      "done_when": "Answer matches verified order and ETA",
+      "done": true
+    }
+  ],
+  "mode": "plan",
+  "turn": 2,
+  "tokens": 148,
+  "elapsed_ms": 1553.768,
+  "stop": "complete",
+  "reason": "verified draft",
+  "order": "A12",
+  "fact": {
+    "outcome": "found",
+    "status": "in_transit",
+    "eta": null,
+    "attempts": 1
+  },
+  "answer": "Đang vận chuyển",
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 724.603
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 0.115
+    },
+    {
+      "turn": 2,
+      "event": "model",
+      "role": "parent",
+      "options": "BD",
+      "choice": "B",
+      "input": 77,
+      "output": 1,
+      "ms": 826.927
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "recall",
+      "args": {},
+      "result": null,
+      "bytes": 4,
+      "ms": 0.11
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "read_back",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 0.086
+    },
+    {
+      "turn": 2,
+      "event": "stop",
+      "stop": "complete",
+      "reason": "verified draft",
+      "tokens": 148,
+      "ms": 1553.768
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "trace_id": "a529f1b0d788466eafe82df36032e546",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A12?",
+  "model": "scripted-fault-test",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "verify",
+      "done_when": "Answer matches verified order and ETA",
+      "done": true
+    },
+    {
+      "action": "send",
+      "done_when": "Approved payload read back by unique key",
+      "done": false
+    }
+  ],
+  "mode": "plan",
+  "turn": 3,
+  "tokens": 148,
+  "elapsed_ms": 2.317,
+  "stop": "human",
+  "reason": "approval_required",
+  "order": "A12",
+  "fact": {
+    "outcome": "found",
+    "status": "in_transit",
+    "eta": null,
+    "attempts": 1
+  },
+  "answer": "Đang vận chuyển",
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 0.004
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 0.113
+    },
+    {
+      "turn": 2,
+      "event": "model",
+      "role": "parent",
+      "options": "BD",
+      "choice": "B",
+      "input": 77,
+      "output": 1,
+      "ms": 0.002
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "recall",
+      "args": {},
+      "result": null,
+      "bytes": 4,
+      "ms": 0.146
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "read_back",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 0.032
+    },
+    {
+      "turn": 2,
+      "event": "stop",
+      "stop": "complete",
+      "reason": "verified draft",
+      "tokens": 148,
+      "ms": 2.278
+    },
+    {
+      "turn": 2,
+      "event": "resume",
+      "previous": "complete"
+    },
+    {
+      "turn": 3,
+      "event": "blocked",
+      "tool": "dispatch",
+      "mode": "plan",
+      "key": "a529f1b0d788466eafe82df36032e546:send"
+    },
+    {
+      "turn": 3,
+      "event": "stop",
+      "stop": "human",
+      "reason": "approval_required",
+      "tokens": 148,
+      "ms": 2.317
+    }
+  ]
+}

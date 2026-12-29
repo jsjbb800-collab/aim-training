@@ -1,0 +1,52 @@
+{
+  "trace_id": "3abb0e8168164f9bada814c9f95deec3",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Cancel order A12.",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "handoff",
+      "done_when": "Record explicit referral with reason",
+      "done": true
+    }
+  ],
+  "mode": "plan",
+  "turn": 1,
+  "tokens": 0,
+  "elapsed_ms": 0.066,
+  "stop": "human",
+  "reason": "unsupported_action",
+  "order": null,
+  "fact": null,
+  "answer": null,
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "replan",
+      "reason": "unsupported_action",
+      "next": [
+        "handoff"
+      ]
+    },
+    {
+      "turn": 1,
+      "event": "stop",
+      "stop": "human",
+      "reason": "unsupported_action",
+      "tokens": 0,
+      "ms": 0.066
+    }
+  ]
+}

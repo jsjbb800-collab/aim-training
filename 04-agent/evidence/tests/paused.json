@@ -1,0 +1,80 @@
+{
+  "trace_id": "ca85cdf9f97a497ebaacd783c6931d2e",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A12?",
+  "model": "scripted-fault-test",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "verify",
+      "done_when": "Answer matches verified order and ETA",
+      "done": false
+    }
+  ],
+  "mode": "plan",
+  "turn": 1,
+  "tokens": 70,
+  "elapsed_ms": 0.988,
+  "stop": "paused",
+  "reason": "checkpoint requested",
+  "order": "A12",
+  "fact": {
+    "outcome": "found",
+    "status": "in_transit",
+    "eta": null,
+    "attempts": 1
+  },
+  "answer": null,
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 0.003
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 0.078
+    },
+    {
+      "turn": 1,
+      "event": "stop",
+      "stop": "paused",
+      "reason": "checkpoint requested",
+      "tokens": 70,
+      "ms": 0.988
+    }
+  ]
+}

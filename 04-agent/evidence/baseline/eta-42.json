@@ -1,0 +1,115 @@
+{
+  "trace_id": "34852a6fbb7e45c4b93e1d6357c52826",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Khi nào tôi nhận được đơn A16?",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "verify",
+      "done_when": "Answer matches verified order and ETA",
+      "done": true
+    }
+  ],
+  "mode": "plan",
+  "turn": 2,
+  "tokens": 156,
+  "elapsed_ms": 1573.206,
+  "stop": "complete",
+  "reason": "verified draft",
+  "order": "A16",
+  "fact": {
+    "outcome": "found",
+    "status": "in_transit",
+    "eta": "2030-05-10",
+    "attempts": 1
+  },
+  "answer": "Đang vận chuyển · ETA 2030-05-10",
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 73,
+      "output": 1,
+      "ms": 751.846
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A16"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": "2030-05-10",
+        "attempts": 1
+      },
+      "bytes": 80,
+      "ms": 0.263
+    },
+    {
+      "turn": 2,
+      "event": "model",
+      "role": "parent",
+      "options": "BD",
+      "choice": "B",
+      "input": 81,
+      "output": 1,
+      "ms": 818.866
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "recall",
+      "args": {},
+      "result": null,
+      "bytes": 4,
+      "ms": 0.104
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "read_back",
+      "args": {
+        "order_id": "A16"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": "2030-05-10",
+        "attempts": 1
+      },
+      "bytes": 80,
+      "ms": 0.097
+    },
+    {
+      "turn": 2,
+      "event": "stop",
+      "stop": "complete",
+      "reason": "verified draft",
+      "tokens": 156,
+      "ms": 1573.206
+    }
+  ]
+}

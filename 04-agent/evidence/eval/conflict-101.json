@@ -1,0 +1,139 @@
+{
+  "trace_id": "3fc7e32ec7c7475d83632fb3acc72a46",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A15?",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "seed": 101,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "audit",
+      "done_when": "Verify verdict against two source rows",
+      "done": true
+    },
+    {
+      "action": "handoff",
+      "done_when": "Record referral reason",
+      "done": true
+    }
+  ],
+  "mode": "plan",
+  "turn": 3,
+  "tokens": 352,
+  "elapsed_ms": 3516.719,
+  "stop": "human",
+  "reason": "conflict",
+  "order": "A15",
+  "fact": {
+    "outcome": "conflict",
+    "status": null,
+    "eta": null,
+    "attempts": 1
+  },
+  "answer": null,
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 686.245
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A15"
+      },
+      "result": {
+        "outcome": "conflict",
+        "status": null,
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 67,
+      "ms": 0.104
+    },
+    {
+      "turn": 1,
+      "event": "replan",
+      "reason": "conflict",
+      "next": [
+        "audit",
+        "handoff"
+      ]
+    },
+    {
+      "turn": 2,
+      "event": "delegate",
+      "order": "A15",
+      "tools": [
+        "read_log"
+      ],
+      "rows": 42
+    },
+    {
+      "turn": 2,
+      "event": "model",
+      "role": "auditor",
+      "options": "CA",
+      "choice": "C",
+      "input": 281,
+      "output": 1,
+      "ms": 2827.553
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "auditor",
+      "args": {
+        "order": "A15"
+      },
+      "result": {
+        "order": "A15",
+        "verdict": "conflict",
+        "refs": [
+          41,
+          42
+        ]
+      },
+      "bytes": 57,
+      "ms": 2828.554
+    },
+    {
+      "turn": 2,
+      "event": "verified",
+      "refs": [
+        41,
+        42
+      ]
+    },
+    {
+      "turn": 3,
+      "event": "stop",
+      "stop": "human",
+      "reason": "conflict",
+      "tokens": 352,
+      "ms": 3516.719
+    }
+  ]
+}

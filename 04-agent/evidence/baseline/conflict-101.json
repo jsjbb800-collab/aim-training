@@ -1,0 +1,141 @@
+{
+  "trace_id": "04c59a081580482dbe53df19b93c7c95",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A15?",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "seed": 101,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "handoff",
+      "done_when": "Record explicit referral with reason",
+      "done": true
+    }
+  ],
+  "mode": "plan",
+  "turn": 2,
+  "tokens": 352,
+  "elapsed_ms": 3507.432,
+  "stop": "human",
+  "reason": "audit_rejected",
+  "order": "A15",
+  "fact": {
+    "outcome": "conflict",
+    "status": null,
+    "eta": null,
+    "attempts": 1
+  },
+  "answer": null,
+  "stale": [],
+  "feedback": [
+    "Audit inconsistent with CRM and Carrier rows 41/42"
+  ],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 713.245
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A15"
+      },
+      "result": {
+        "outcome": "conflict",
+        "status": null,
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 67,
+      "ms": 0.105
+    },
+    {
+      "turn": 1,
+      "event": "replan",
+      "reason": "conflict",
+      "next": [
+        "audit",
+        "handoff"
+      ]
+    },
+    {
+      "turn": 2,
+      "event": "delegate",
+      "order": "A15",
+      "tools": [
+        "read_log"
+      ],
+      "rows": 42
+    },
+    {
+      "turn": 2,
+      "event": "model",
+      "role": "auditor",
+      "options": "CA",
+      "choice": "A",
+      "input": 281,
+      "output": 1,
+      "ms": 2791.595
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "auditor",
+      "args": {
+        "order": "A15"
+      },
+      "result": {
+        "order": "A15",
+        "verdict": "agree",
+        "refs": [
+          41,
+          42
+        ]
+      },
+      "bytes": 54,
+      "ms": 2792.615
+    },
+    {
+      "turn": 2,
+      "event": "rejected",
+      "feedback": "Audit inconsistent with CRM and Carrier rows 41/42"
+    },
+    {
+      "turn": 2,
+      "event": "replan",
+      "reason": "audit_rejected",
+      "next": [
+        "handoff"
+      ]
+    },
+    {
+      "turn": 2,
+      "event": "stop",
+      "stop": "human",
+      "reason": "audit_rejected",
+      "tokens": 352,
+      "ms": 3507.432
+    }
+  ]
+}

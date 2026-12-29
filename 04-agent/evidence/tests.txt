@@ -1,0 +1,16 @@
+test_approval_and_crash (test_agent.Regression.test_approval_and_crash) ... ok
+test_bad_action (test_agent.Regression.test_bad_action) ... ok
+test_caps (test_agent.Regression.test_caps) ... ok
+test_compaction (test_agent.Regression.test_compaction) ... ok
+test_guard_intent (test_agent.Regression.test_guard_intent) ... ok
+test_memory (test_agent.Regression.test_memory) ... ok
+test_paused (test_agent.Regression.test_paused) ... ok
+test_read_back_rejects_changed_source (test_agent.Regression.test_read_back_rejects_changed_source) ... ok
+test_replan_and_verify_child (test_agent.Regression.test_replan_and_verify_child) ... ok
+test_timeout (test_agent.Regression.test_timeout) ... ok
+test_tool_exception (test_agent.Regression.test_tool_exception) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.838s
+
+OK

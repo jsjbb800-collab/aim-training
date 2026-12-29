@@ -1,0 +1,119 @@
+{
+  "trace_id": "e974888446a349a99e4c332e253a74ee",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A12?",
+  "model": "scripted-fault-test",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "verify",
+      "done_when": "Answer matches verified order and ETA",
+      "done": true
+    }
+  ],
+  "mode": "plan",
+  "turn": 2,
+  "tokens": 148,
+  "elapsed_ms": 15.377,
+  "stop": "complete",
+  "reason": "verified draft",
+  "order": "A12",
+  "fact": {
+    "outcome": "found",
+    "status": "in_transit",
+    "eta": null,
+    "attempts": 1
+  },
+  "answer": "in_transit",
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 0.002
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 9.544
+    },
+    {
+      "turn": 2,
+      "event": "model",
+      "role": "parent",
+      "options": "BD",
+      "choice": "B",
+      "input": 77,
+      "output": 1,
+      "ms": 0.003
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "recall",
+      "args": {},
+      "result": {
+        "language": "en",
+        "source": "user_setting",
+        "updated": "2026-12-29"
+      },
+      "bytes": 69,
+      "ms": 0.325
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "read_back",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 0.044
+    },
+    {
+      "turn": 2,
+      "event": "stop",
+      "stop": "complete",
+      "reason": "verified draft",
+      "tokens": 148,
+      "ms": 15.377
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "trace_id": "eb286ef90b53403ba8d0cde41abe5bb3",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A12?",
+  "model": "scripted-fault-test",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "verify",
+      "done_when": "Answer matches verified order and ETA",
+      "done": false
+    }
+  ],
+  "mode": "plan",
+  "turn": 4,
+  "tokens": 326,
+  "elapsed_ms": 4.16,
+  "stop": "no_progress",
+  "reason": "three rejected proposals",
+  "order": "A12",
+  "fact": {
+    "outcome": "found",
+    "status": "in_transit",
+    "eta": null,
+    "attempts": 1
+  },
+  "answer": null,
+  "stale": [],
+  "feedback": [
+    "Source changed. Reject draft and recheck order status.",
+    "Source changed. Reject draft and recheck order status.",
+    "Source changed. Reject draft and recheck order status."
+  ],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 0.002
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 0.072
+    },
+    {
+      "turn": 1,
+      "event": "stop",
+      "stop": "paused",
+      "reason": "checkpoint requested",
+      "tokens": 70,
+      "ms": 0.595
+    },
+    {
+      "turn": 1,
+      "event": "resume",
+      "previous": "paused"
+    },
+    {
+      "turn": 2,
+      "event": "model",
+      "role": "parent",
+      "options": "BD",
+      "choice": "B",
+      "input": 77,
+      "output": 1,
+      "ms": 0.002
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "recall",
+      "args": {},
+      "result": null,
+      "bytes": 4,
+      "ms": 0.089
+    },
+    {
+      "turn": 2,
+      "event": "tool",
+      "name": "read_back",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "conflict",
+        "status": null,
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 67,
+      "ms": 0.054
+    },
+    {
+      "turn": 2,
+      "event": "rejected",
+      "feedback": "Source changed. Reject draft and recheck order status."
+    },
+    {
+      "turn": 3,
+      "event": "model",
+      "role": "parent",
+      "options": "BD",
+      "choice": "B",
+      "input": 88,
+      "output": 1,
+      "ms": 0.002
+    },
+    {
+      "turn": 3,
+      "event": "tool",
+      "name": "recall",
+      "args": {},
+      "result": null,
+      "bytes": 4,
+      "ms": 0.041
+    },
+    {
+      "turn": 3,
+      "event": "tool",
+      "name": "read_back",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "conflict",
+        "status": null,
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 67,
+      "ms": 0.04
+    },
+    {
+      "turn": 3,
+      "event": "rejected",
+      "feedback": "Source changed. Reject draft and recheck order status."
+    },
+    {
+      "turn": 4,
+      "event": "model",
+      "role": "parent",
+      "options": "BD",
+      "choice": "B",
+      "input": 88,
+      "output": 1,
+      "ms": 0.001
+    },
+    {
+      "turn": 4,
+      "event": "tool",
+      "name": "recall",
+      "args": {},
+      "result": null,
+      "bytes": 4,
+      "ms": 0.033
+    },
+    {
+      "turn": 4,
+      "event": "tool",
+      "name": "read_back",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "conflict",
+        "status": null,
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 67,
+      "ms": 0.033
+    },
+    {
+      "turn": 4,
+      "event": "rejected",
+      "feedback": "Source changed. Reject draft and recheck order status."
+    },
+    {
+      "turn": 4,
+      "event": "stop",
+      "stop": "no_progress",
+      "reason": "three rejected proposals",
+      "tokens": 326,
+      "ms": 4.16
+    }
+  ]
+}

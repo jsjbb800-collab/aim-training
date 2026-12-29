@@ -1,0 +1,69 @@
+{
+  "trace_id": "19a486ed54c84da193939c14d90a44c6",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A12?",
+  "model": "scripted-fault-test",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": false
+    },
+    {
+      "action": "verify",
+      "done_when": "Answer matches verified order and ETA",
+      "done": false
+    }
+  ],
+  "mode": "plan",
+  "turn": 1,
+  "tokens": 70,
+  "elapsed_ms": 1.735,
+  "stop": "error",
+  "reason": "RuntimeError",
+  "order": "A12",
+  "fact": null,
+  "answer": null,
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 0.003
+    },
+    {
+      "turn": 1,
+      "event": "tool_error",
+      "name": "lookup",
+      "args": {
+        "order_id": "A12"
+      },
+      "error": "RuntimeError",
+      "ms": 0.609
+    },
+    {
+      "turn": 1,
+      "event": "stop",
+      "stop": "error",
+      "reason": "RuntimeError",
+      "tokens": 70,
+      "ms": 1.735
+    }
+  ]
+}

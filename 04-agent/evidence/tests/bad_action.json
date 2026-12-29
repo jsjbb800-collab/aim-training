@@ -1,0 +1,64 @@
+{
+  "trace_id": "e8eb77df39c04042b90c5b2863799061",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A12?",
+  "model": "scripted-fault-test",
+  "seed": 42,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": false
+    },
+    {
+      "action": "verify",
+      "done_when": "Answer matches verified order and ETA",
+      "done": false
+    }
+  ],
+  "mode": "plan",
+  "turn": 1,
+  "tokens": 70,
+  "elapsed_ms": 0.591,
+  "stop": "human",
+  "reason": "policy_denied",
+  "order": null,
+  "fact": null,
+  "answer": null,
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "dispatch",
+      "input": 69,
+      "output": 1,
+      "ms": 0.002
+    },
+    {
+      "turn": 1,
+      "event": "blocked",
+      "reason": "unlisted action"
+    },
+    {
+      "turn": 1,
+      "event": "stop",
+      "stop": "human",
+      "reason": "policy_denied",
+      "tokens": 70,
+      "ms": 0.591
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "trace_id": "66aa3efe58314a219f82cf37d79bf4e2",
+  "who": {
+    "tenant": "shop",
+    "user": "demo"
+  },
+  "query": "Where is order A12?",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "seed": 101,
+  "budget": {
+    "steps": 6,
+    "tokens": 1800,
+    "seconds": 30.0,
+    "context": 640
+  },
+  "plan": [
+    {
+      "action": "route",
+      "done_when": "One scoped lookup or explicit referral",
+      "done": true
+    },
+    {
+      "action": "handoff",
+      "done_when": "Record explicit referral with reason",
+      "done": true
+    }
+  ],
+  "mode": "plan",
+  "turn": 2,
+  "tokens": 148,
+  "elapsed_ms": 1459.624,
+  "stop": "human",
+  "reason": "model_referred",
+  "order": "A12",
+  "fact": {
+    "outcome": "found",
+    "status": "in_transit",
+    "eta": null,
+    "attempts": 1
+  },
+  "answer": null,
+  "stale": [],
+  "feedback": [],
+  "events": [
+    {
+      "turn": 1,
+      "event": "model",
+      "role": "parent",
+      "options": "AD",
+      "choice": "A",
+      "input": 69,
+      "output": 1,
+      "ms": 676.185
+    },
+    {
+      "turn": 1,
+      "event": "tool",
+      "name": "lookup",
+      "args": {
+        "order_id": "A12"
+      },
+      "result": {
+        "outcome": "found",
+        "status": "in_transit",
+        "eta": null,
+        "attempts": 1
+      },
+      "bytes": 72,
+      "ms": 0.105
+    },
+    {
+      "turn": 2,
+      "event": "model",
+      "role": "parent",
+      "options": "BD",
+      "choice": "D",
+      "input": 77,
+      "output": 1,
+      "ms": 781.401
+    },
+    {
+      "turn": 2,
+      "event": "replan",
+      "reason": "model_referred",
+      "next": [
+        "handoff"
+      ]
+    },
+    {
+      "turn": 2,
+      "event": "stop",
+      "stop": "human",
+      "reason": "model_referred",
+      "tokens": 148,
+      "ms": 1459.624
+    }
+  ]
+}
