@@ -1,0 +1,54 @@
+{
+  "session": "44d9c3e491f845cc8af3f0b25da28a9a",
+  "branch": "05-carrier",
+  "tool": "read_carrier",
+  "started": 1798616624.452349,
+  "ready": 1798616633.277801,
+  "finished": 1798616642.2574265,
+  "role": "carrier",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "findings": [
+    {
+      "order": "A12",
+      "role": "carrier",
+      "status": "in_transit",
+      "ref": "carrier/A12/v1",
+      "tokens": 41
+    },
+    {
+      "order": "A15",
+      "role": "carrier",
+      "status": "in_transit",
+      "ref": "carrier/A15/v1",
+      "tokens": 41
+    },
+    {
+      "order": "A16",
+      "role": "carrier",
+      "status": "in_transit",
+      "ref": "carrier/A16/v1",
+      "tokens": 41
+    },
+    {
+      "order": "B10",
+      "role": "carrier",
+      "status": "delivered",
+      "ref": "carrier/B10/v1",
+      "tokens": 39
+    },
+    {
+      "order": "B11",
+      "role": "carrier",
+      "status": "delivered",
+      "ref": "carrier/B11/v1",
+      "tokens": 39
+    },
+    {
+      "order": "B12",
+      "role": "carrier",
+      "status": "in_transit",
+      "ref": "carrier/B12/v1",
+      "tokens": 41
+    }
+  ]
+}
