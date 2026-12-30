@@ -1,0 +1,97 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "cap": {
+    "tokens": 512,
+    "steps": 12,
+    "cost_units": 512,
+    "seconds": 25,
+    "concurrency": 2,
+    "worker_steps": 3,
+    "worker_seconds": 10,
+    "retries": 1
+  },
+  "rows": [
+    {
+      "order": "A12",
+      "intent": "compare",
+      "worker": "crm",
+      "ref": "crm/A12/v1",
+      "decision": "in_transit",
+      "tokens": 42,
+      "seconds": 0.5819,
+      "correct": true
+    },
+    {
+      "order": "A15",
+      "intent": "compare",
+      "worker": "crm",
+      "ref": "crm/A15/v1",
+      "decision": "delivered",
+      "tokens": 40,
+      "seconds": 0.5501,
+      "correct": false
+    },
+    {
+      "order": "A16",
+      "intent": "compare",
+      "worker": "crm",
+      "ref": "crm/A16/v1",
+      "decision": "in_transit",
+      "tokens": 42,
+      "seconds": 0.4759,
+      "correct": true
+    },
+    {
+      "order": "B10",
+      "intent": "compare",
+      "worker": "crm",
+      "ref": "crm/B10/v1",
+      "decision": "delivered",
+      "tokens": 40,
+      "seconds": 0.4878,
+      "correct": true
+    },
+    {
+      "order": "B11",
+      "intent": "compare",
+      "worker": "crm",
+      "ref": "crm/B11/v1",
+      "decision": "in_transit",
+      "tokens": 42,
+      "seconds": 0.4748,
+      "correct": false
+    },
+    {
+      "order": "B12",
+      "intent": "compare",
+      "worker": "crm",
+      "ref": "crm/B12/v1",
+      "decision": "delivered",
+      "tokens": 40,
+      "seconds": 0.5153,
+      "correct": false
+    },
+    {
+      "order": "A15",
+      "intent": "crm",
+      "worker": "crm",
+      "ref": "crm/A15/v1",
+      "decision": "delivered",
+      "tokens": 40,
+      "seconds": 0.4907,
+      "correct": true
+    },
+    {
+      "order": "A15",
+      "intent": "carrier",
+      "worker": "carrier",
+      "ref": "carrier/A15/v1",
+      "decision": "in_transit",
+      "tokens": 41,
+      "seconds": 0.5247,
+      "correct": true
+    }
+  ],
+  "correct": 5,
+  "tokens": 327
+}
