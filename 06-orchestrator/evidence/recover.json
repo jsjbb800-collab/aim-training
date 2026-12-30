@@ -1,0 +1,178 @@
+{
+  "run": "21a5c800ec814c7aabc3a312dd364441",
+  "order": "A15",
+  "intent": "compare",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "cap": {
+    "tokens": 512,
+    "steps": 12,
+    "cost_units": 512,
+    "seconds": 25,
+    "concurrency": 2,
+    "worker_steps": 3,
+    "worker_seconds": 10,
+    "retries": 1
+  },
+  "used": {
+    "tokens": 254,
+    "steps": 8,
+    "cost_units": 260,
+    "retries": 1
+  },
+  "elapsed": 3.7789,
+  "events": [
+    {
+      "event": "plan",
+      "ms": 0.023,
+      "roles": [
+        "crm",
+        "carrier"
+      ],
+      "intent": "compare"
+    },
+    {
+      "event": "reserve",
+      "action": "read:crm",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 0.254,
+      "role": "crm",
+      "attempt": 1,
+      "circuit": "closed"
+    },
+    {
+      "event": "reserve",
+      "action": "model:crm",
+      "tokens": 40,
+      "retry": false
+    },
+    {
+      "event": "reserve",
+      "action": "read:carrier",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 2.892,
+      "role": "carrier",
+      "attempt": 1,
+      "circuit": "closed"
+    },
+    {
+      "event": "error",
+      "ms": 2.923,
+      "role": "carrier",
+      "code": 429,
+      "transient": true
+    },
+    {
+      "event": "backoff",
+      "ms": 2.939,
+      "role": "carrier",
+      "seconds": 0.075
+    },
+    {
+      "event": "reserve",
+      "action": "read:carrier",
+      "tokens": 0,
+      "retry": true
+    },
+    {
+      "event": "read",
+      "ms": 78.108,
+      "role": "carrier",
+      "attempt": 2,
+      "circuit": "closed"
+    },
+    {
+      "event": "reserve",
+      "action": "model:carrier",
+      "tokens": 41,
+      "retry": false
+    },
+    {
+      "event": "verified",
+      "ms": 1389.63,
+      "role": "crm",
+      "ref": "crm/A15/v1"
+    },
+    {
+      "event": "verified",
+      "ms": 1389.656,
+      "role": "carrier",
+      "ref": "carrier/A15/v1"
+    },
+    {
+      "event": "reserve",
+      "action": "judge",
+      "tokens": 80,
+      "retry": false
+    },
+    {
+      "event": "reserve",
+      "action": "revise",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "reserve",
+      "action": "judge",
+      "tokens": 93,
+      "retry": false
+    }
+  ],
+  "workers": {
+    "crm": {
+      "order": "A15",
+      "role": "crm",
+      "status": "delivered",
+      "ref": "crm/A15/v1",
+      "tokens": 40
+    },
+    "carrier": {
+      "order": "A15",
+      "role": "carrier",
+      "status": "in_transit",
+      "ref": "carrier/A15/v1",
+      "tokens": 41
+    }
+  },
+  "synthesis": {
+    "status": "conflict",
+    "decision": "conflict",
+    "failed": {},
+    "confidence": "needs_review",
+    "best_draft": "carrier reports in_transit [carrier/A15/v1] | crm reports delivered [crm/A15/v1]",
+    "verified_extract": "carrier reports in_transit [carrier/A15/v1] | crm reports delivered [crm/A15/v1]",
+    "available_refs": [
+      "crm/A15/v1",
+      "carrier/A15/v1"
+    ]
+  },
+  "rounds": [
+    {
+      "score": 85.0,
+      "valid": true,
+      "complete": false,
+      "support": true,
+      "margin": 1.15521,
+      "threshold": -0.23446,
+      "draft": "carrier reports in_transit [carrier/A15/v1]",
+      "feedback": "add crm"
+    },
+    {
+      "score": 100.0,
+      "valid": true,
+      "complete": true,
+      "support": true,
+      "margin": 0.42175,
+      "threshold": -0.23446,
+      "draft": "carrier reports in_transit [carrier/A15/v1] | crm reports delivered [crm/A15/v1]",
+      "feedback": "accepted"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "run": "d616683fda5640b3b71504be2ec41187",
+  "order": "A15",
+  "intent": "compare",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "cap": {
+    "tokens": 60,
+    "steps": 12,
+    "cost_units": 512,
+    "seconds": 25,
+    "concurrency": 1,
+    "worker_steps": 3,
+    "worker_seconds": 10,
+    "retries": 1
+  },
+  "used": {
+    "tokens": 40,
+    "steps": 3,
+    "cost_units": 44,
+    "retries": 0
+  },
+  "elapsed": 0.4679,
+  "events": [
+    {
+      "event": "plan",
+      "ms": 0.027,
+      "roles": [
+        "crm",
+        "carrier"
+      ],
+      "intent": "compare"
+    },
+    {
+      "event": "reserve",
+      "action": "read:crm",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 0.301,
+      "role": "crm",
+      "attempt": 1,
+      "circuit": "closed"
+    },
+    {
+      "event": "reserve",
+      "action": "model:crm",
+      "tokens": 40,
+      "retry": false
+    },
+    {
+      "event": "verified",
+      "ms": 466.939,
+      "role": "crm",
+      "ref": "crm/A15/v1"
+    },
+    {
+      "event": "reserve",
+      "action": "read:carrier",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 467.063,
+      "role": "carrier",
+      "attempt": 1,
+      "circuit": "closed"
+    }
+  ],
+  "workers": {
+    "crm": {
+      "order": "A15",
+      "role": "crm",
+      "status": "delivered",
+      "ref": "crm/A15/v1",
+      "tokens": 40
+    }
+  },
+  "synthesis": {
+    "status": "partial",
+    "decision": "partial",
+    "failed": {
+      "carrier": "tokens",
+      "evaluator": "tokens"
+    },
+    "confidence": "needs_review",
+    "best_draft": null,
+    "verified_extract": "crm reports delivered [crm/A15/v1]",
+    "available_refs": [
+      "crm/A15/v1"
+    ]
+  },
+  "rounds": []
+}

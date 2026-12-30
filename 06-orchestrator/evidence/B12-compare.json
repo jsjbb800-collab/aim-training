@@ -1,0 +1,152 @@
+{
+  "run": "568f3902fe48440da51128378b892140",
+  "order": "B12",
+  "intent": "compare",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "cap": {
+    "tokens": 512,
+    "steps": 12,
+    "cost_units": 512,
+    "seconds": 25,
+    "concurrency": 2,
+    "worker_steps": 3,
+    "worker_seconds": 10,
+    "retries": 1
+  },
+  "used": {
+    "tokens": 254,
+    "steps": 7,
+    "cost_units": 258,
+    "retries": 0
+  },
+  "elapsed": 3.3677,
+  "events": [
+    {
+      "event": "plan",
+      "ms": 0.034,
+      "roles": [
+        "crm",
+        "carrier"
+      ],
+      "intent": "compare"
+    },
+    {
+      "event": "reserve",
+      "action": "read:crm",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 0.205,
+      "role": "crm",
+      "attempt": 1,
+      "circuit": "closed"
+    },
+    {
+      "event": "reserve",
+      "action": "model:crm",
+      "tokens": 40,
+      "retry": false
+    },
+    {
+      "event": "reserve",
+      "action": "read:carrier",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 0.916,
+      "role": "carrier",
+      "attempt": 1,
+      "circuit": "closed"
+    },
+    {
+      "event": "reserve",
+      "action": "model:carrier",
+      "tokens": 41,
+      "retry": false
+    },
+    {
+      "event": "verified",
+      "ms": 1148.914,
+      "role": "crm",
+      "ref": "crm/B12/v1"
+    },
+    {
+      "event": "verified",
+      "ms": 1148.936,
+      "role": "carrier",
+      "ref": "carrier/B12/v1"
+    },
+    {
+      "event": "reserve",
+      "action": "judge",
+      "tokens": 80,
+      "retry": false
+    },
+    {
+      "event": "reserve",
+      "action": "revise",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "reserve",
+      "action": "judge",
+      "tokens": 93,
+      "retry": false
+    }
+  ],
+  "workers": {
+    "crm": {
+      "order": "B12",
+      "role": "crm",
+      "status": "delivered",
+      "ref": "crm/B12/v1",
+      "tokens": 40
+    },
+    "carrier": {
+      "order": "B12",
+      "role": "carrier",
+      "status": "in_transit",
+      "ref": "carrier/B12/v1",
+      "tokens": 41
+    }
+  },
+  "synthesis": {
+    "status": "conflict",
+    "decision": "conflict",
+    "failed": {},
+    "confidence": "needs_review",
+    "best_draft": "carrier reports in_transit [carrier/B12/v1] | crm reports delivered [crm/B12/v1]",
+    "verified_extract": "carrier reports in_transit [carrier/B12/v1] | crm reports delivered [crm/B12/v1]",
+    "available_refs": [
+      "crm/B12/v1",
+      "carrier/B12/v1"
+    ]
+  },
+  "rounds": [
+    {
+      "score": 85.0,
+      "valid": true,
+      "complete": false,
+      "support": true,
+      "margin": 1.1779,
+      "threshold": -0.23446,
+      "draft": "carrier reports in_transit [carrier/B12/v1]",
+      "feedback": "add crm"
+    },
+    {
+      "score": 100.0,
+      "valid": true,
+      "complete": true,
+      "support": true,
+      "margin": 0.58245,
+      "threshold": -0.23446,
+      "draft": "carrier reports in_transit [carrier/B12/v1] | crm reports delivered [crm/B12/v1]",
+      "feedback": "accepted"
+    }
+  ]
+}

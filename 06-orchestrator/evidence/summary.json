@@ -1,0 +1,64 @@
+{
+  "cap": {
+    "tokens": 512,
+    "steps": 12,
+    "cost_units": 512,
+    "seconds": 25,
+    "concurrency": 2,
+    "worker_steps": 3,
+    "worker_seconds": 10,
+    "retries": 1
+  },
+  "rows": [
+    {
+      "name": "A12-compare",
+      "correct": true,
+      "tokens": 262,
+      "seconds": 3.8032
+    },
+    {
+      "name": "A15-compare",
+      "correct": true,
+      "tokens": 254,
+      "seconds": 2.9287
+    },
+    {
+      "name": "A16-compare",
+      "correct": true,
+      "tokens": 262,
+      "seconds": 4.3162
+    },
+    {
+      "name": "B10-compare",
+      "correct": true,
+      "tokens": 244,
+      "seconds": 2.9857
+    },
+    {
+      "name": "B11-compare",
+      "correct": true,
+      "tokens": 252,
+      "seconds": 3.7184
+    },
+    {
+      "name": "B12-compare",
+      "correct": true,
+      "tokens": 254,
+      "seconds": 3.3677
+    },
+    {
+      "name": "A15-crm",
+      "correct": true,
+      "tokens": 105,
+      "seconds": 1.5771
+    },
+    {
+      "name": "A15-carrier",
+      "correct": true,
+      "tokens": 108,
+      "seconds": 1.5343
+    }
+  ],
+  "correct": 8,
+  "tokens": 1741
+}

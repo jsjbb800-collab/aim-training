@@ -1,0 +1,19 @@
+test_best_beats_last_and_no_upgrade (test_control.Controls.test_best_beats_last_and_no_upgrade) ... ok
+test_budget_returns_best_available (test_control.Controls.test_budget_returns_best_available) ... ok
+test_calibration (test_control.Controls.test_calibration) ... ok
+test_caps_and_scope (test_control.Controls.test_caps_and_scope) ... ok
+test_deadline_during_judging (test_control.Controls.test_deadline_during_judging) ... ok
+test_global_retry_bound_and_breaker (test_control.Controls.test_global_retry_bound_and_breaker) ... ok
+test_no_improvement (test_control.Controls.test_no_improvement) ... ok
+test_retry_after_too_long (test_control.Controls.test_retry_after_too_long) ... ok
+test_retry_and_failure_classes (test_control.Controls.test_retry_and_failure_classes) ... ok
+test_timeout_keeps_named_partial (test_control.Controls.test_timeout_keeps_named_partial) ... ok
+test_untrusted_claims (test_control.Controls.test_untrusted_claims) ... ok
+test_fair_comparison (test_evidence.Evidence.test_fair_comparison) ... ok
+test_faults (test_evidence.Evidence.test_faults) ... ok
+test_traces (test_evidence.Evidence.test_traces) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.788s
+
+OK

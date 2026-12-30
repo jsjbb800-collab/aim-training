@@ -1,0 +1,119 @@
+{
+  "run": "746d9bb7243645e18e2dc254d87522bd",
+  "order": "A15",
+  "intent": "compare",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "cap": {
+    "tokens": 512,
+    "steps": 12,
+    "cost_units": 512,
+    "seconds": 25,
+    "concurrency": 2,
+    "worker_steps": 3,
+    "worker_seconds": 10,
+    "retries": 1
+  },
+  "used": {
+    "tokens": 105,
+    "steps": 4,
+    "cost_units": 109,
+    "retries": 0
+  },
+  "elapsed": 1.2918,
+  "events": [
+    {
+      "event": "plan",
+      "ms": 0.027,
+      "roles": [
+        "crm",
+        "carrier"
+      ],
+      "intent": "compare"
+    },
+    {
+      "event": "reserve",
+      "action": "read:crm",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 0.311,
+      "role": "crm",
+      "attempt": 1,
+      "circuit": "closed"
+    },
+    {
+      "event": "reserve",
+      "action": "model:crm",
+      "tokens": 40,
+      "retry": false
+    },
+    {
+      "event": "reserve",
+      "action": "read:carrier",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 1.182,
+      "role": "carrier",
+      "attempt": 1,
+      "circuit": "closed"
+    },
+    {
+      "event": "error",
+      "ms": 1.204,
+      "role": "carrier",
+      "code": 403,
+      "transient": false
+    },
+    {
+      "event": "verified",
+      "ms": 477.642,
+      "role": "crm",
+      "ref": "crm/A15/v1"
+    },
+    {
+      "event": "reserve",
+      "action": "judge",
+      "tokens": 65,
+      "retry": false
+    }
+  ],
+  "workers": {
+    "crm": {
+      "order": "A15",
+      "role": "crm",
+      "status": "delivered",
+      "ref": "crm/A15/v1",
+      "tokens": 40
+    }
+  },
+  "synthesis": {
+    "status": "partial",
+    "decision": "partial",
+    "failed": {
+      "carrier": "permanent_403"
+    },
+    "confidence": "needs_review",
+    "best_draft": "crm reports delivered [crm/A15/v1]",
+    "verified_extract": "crm reports delivered [crm/A15/v1]",
+    "available_refs": [
+      "crm/A15/v1"
+    ]
+  },
+  "rounds": [
+    {
+      "score": 100.0,
+      "valid": true,
+      "complete": true,
+      "support": true,
+      "margin": 1.53523,
+      "threshold": -0.23446,
+      "draft": "crm reports delivered [crm/A15/v1]",
+      "feedback": "accepted"
+    }
+  ]
+}

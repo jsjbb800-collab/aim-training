@@ -1,0 +1,96 @@
+{
+  "run": "4d4c7fec836e4b61a0c1334b0403dde1",
+  "order": "A15",
+  "intent": "crm",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "cap": {
+    "tokens": 512,
+    "steps": 12,
+    "cost_units": 512,
+    "seconds": 25,
+    "concurrency": 2,
+    "worker_steps": 3,
+    "worker_seconds": 10,
+    "retries": 1
+  },
+  "used": {
+    "tokens": 105,
+    "steps": 3,
+    "cost_units": 107,
+    "retries": 0
+  },
+  "elapsed": 1.5771,
+  "events": [
+    {
+      "event": "plan",
+      "ms": 0.42,
+      "roles": [
+        "crm"
+      ],
+      "intent": "crm"
+    },
+    {
+      "event": "reserve",
+      "action": "read:crm",
+      "tokens": 0,
+      "retry": false
+    },
+    {
+      "event": "read",
+      "ms": 0.52,
+      "role": "crm",
+      "attempt": 1,
+      "circuit": "closed"
+    },
+    {
+      "event": "reserve",
+      "action": "model:crm",
+      "tokens": 40,
+      "retry": false
+    },
+    {
+      "event": "verified",
+      "ms": 587.838,
+      "role": "crm",
+      "ref": "crm/A15/v1"
+    },
+    {
+      "event": "reserve",
+      "action": "judge",
+      "tokens": 65,
+      "retry": false
+    }
+  ],
+  "workers": {
+    "crm": {
+      "order": "A15",
+      "role": "crm",
+      "status": "delivered",
+      "ref": "crm/A15/v1",
+      "tokens": 40
+    }
+  },
+  "synthesis": {
+    "status": "verified",
+    "decision": "delivered",
+    "failed": {},
+    "confidence": "checked",
+    "best_draft": "crm reports delivered [crm/A15/v1]",
+    "verified_extract": "crm reports delivered [crm/A15/v1]",
+    "available_refs": [
+      "crm/A15/v1"
+    ]
+  },
+  "rounds": [
+    {
+      "score": 100.0,
+      "valid": true,
+      "complete": true,
+      "support": true,
+      "margin": 1.53523,
+      "threshold": -0.23446,
+      "draft": "crm reports delivered [crm/A15/v1]",
+      "feedback": "accepted"
+    }
+  ]
+}
