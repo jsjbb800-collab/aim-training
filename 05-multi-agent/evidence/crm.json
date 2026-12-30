@@ -1,0 +1,54 @@
+{
+  "session": "e0ec504615384ff2a1ca97cbaad7b913",
+  "branch": "05-crm",
+  "tool": "read_crm",
+  "started": 1798616624.4600518,
+  "ready": 1798616633.0615375,
+  "finished": 1798616641.4785564,
+  "role": "crm",
+  "model": "Qwen2.5-0.5B-Instruct/onnx-q4@22942cb7",
+  "findings": [
+    {
+      "order": "A12",
+      "role": "crm",
+      "status": "in_transit",
+      "ref": "crm/A12/v1",
+      "tokens": 42
+    },
+    {
+      "order": "A15",
+      "role": "crm",
+      "status": "delivered",
+      "ref": "crm/A15/v1",
+      "tokens": 40
+    },
+    {
+      "order": "A16",
+      "role": "crm",
+      "status": "in_transit",
+      "ref": "crm/A16/v1",
+      "tokens": 42
+    },
+    {
+      "order": "B10",
+      "role": "crm",
+      "status": "delivered",
+      "ref": "crm/B10/v1",
+      "tokens": 40
+    },
+    {
+      "order": "B11",
+      "role": "crm",
+      "status": "in_transit",
+      "ref": "crm/B11/v1",
+      "tokens": 42
+    },
+    {
+      "order": "B12",
+      "role": "crm",
+      "status": "delivered",
+      "ref": "crm/B12/v1",
+      "tokens": 40
+    }
+  ]
+}
