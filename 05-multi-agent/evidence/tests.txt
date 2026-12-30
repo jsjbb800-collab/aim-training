@@ -1,0 +1,9 @@
+test_all_six (test_team.Integration.test_all_six) ... ok
+test_missing_duplicate_or_sequential (test_team.Integration.test_missing_duplicate_or_sequential) ... ok
+test_reject_agent_instructions_or_false_evidence (test_team.Integration.test_reject_agent_instructions_or_false_evidence) ... ok
+test_scope (test_team.Integration.test_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.021s
+
+OK

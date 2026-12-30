@@ -1,0 +1,105 @@
+{
+  "overlap_seconds": 8.201,
+  "automatic_review_ms": 0.347,
+  "single": {
+    "correct": 3,
+    "tokens": 326,
+    "referrals": 0
+  },
+  "team": {
+    "correct": 6,
+    "tokens": 488,
+    "referrals": 3
+  },
+  "rules": {
+    "correct": 6,
+    "tokens": 0,
+    "referrals": 3
+  },
+  "merged": [
+    {
+      "order": "A12",
+      "evidence": [
+        "crm/A12/v1",
+        "carrier/A12/v1"
+      ],
+      "proposed": [
+        "in_transit",
+        "in_transit"
+      ],
+      "decision": "in_transit",
+      "reason": "both sources match",
+      "tokens": 83
+    },
+    {
+      "order": "A15",
+      "evidence": [
+        "crm/A15/v1",
+        "carrier/A15/v1"
+      ],
+      "proposed": [
+        "delivered",
+        "in_transit"
+      ],
+      "decision": "conflict",
+      "reason": "sources disagree, withhold status and request review",
+      "tokens": 81
+    },
+    {
+      "order": "A16",
+      "evidence": [
+        "crm/A16/v1",
+        "carrier/A16/v1"
+      ],
+      "proposed": [
+        "in_transit",
+        "in_transit"
+      ],
+      "decision": "in_transit",
+      "reason": "both sources match",
+      "tokens": 83
+    },
+    {
+      "order": "B10",
+      "evidence": [
+        "crm/B10/v1",
+        "carrier/B10/v1"
+      ],
+      "proposed": [
+        "delivered",
+        "delivered"
+      ],
+      "decision": "delivered",
+      "reason": "both sources match",
+      "tokens": 79
+    },
+    {
+      "order": "B11",
+      "evidence": [
+        "crm/B11/v1",
+        "carrier/B11/v1"
+      ],
+      "proposed": [
+        "in_transit",
+        "delivered"
+      ],
+      "decision": "conflict",
+      "reason": "sources disagree, withhold status and request review",
+      "tokens": 81
+    },
+    {
+      "order": "B12",
+      "evidence": [
+        "crm/B12/v1",
+        "carrier/B12/v1"
+      ],
+      "proposed": [
+        "delivered",
+        "in_transit"
+      ],
+      "decision": "conflict",
+      "reason": "sources disagree, withhold status and request review",
+      "tokens": 81
+    }
+  ]
+}

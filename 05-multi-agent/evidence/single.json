@@ -1,0 +1,38 @@
+[
+  {
+    "order": "A12",
+    "decision": "in_transit",
+    "tokens": 56,
+    "correct": true
+  },
+  {
+    "order": "A15",
+    "decision": "delivered",
+    "tokens": 54,
+    "correct": false
+  },
+  {
+    "order": "A16",
+    "decision": "in_transit",
+    "tokens": 56,
+    "correct": true
+  },
+  {
+    "order": "B10",
+    "decision": "delivered",
+    "tokens": 52,
+    "correct": true
+  },
+  {
+    "order": "B11",
+    "decision": "delivered",
+    "tokens": 54,
+    "correct": false
+  },
+  {
+    "order": "B12",
+    "decision": "delivered",
+    "tokens": 54,
+    "correct": false
+  }
+]
