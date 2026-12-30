@@ -1,0 +1,5 @@
+# Thiết kế trước khi đo
+
+Một điều phối viên Python nhận hai kết quả từ hai phiên Qwen độc lập (supervisor, độ sâu 1). Mỗi phiên chỉ đọc một nguồn theo [hợp đồng](briefs.json), chạy một lần tra và một lần chọn T/D cho mỗi đơn, chỉ xuất một file. Không trao đổi trực tiếp giữa hai phiên. Cùng tài khoản demo, cùng dữ liệu mẫu bài 03, thêm ba đơn B để có đủ hai chiều xung đột và một cặp đã giao. Người chịu trách nhiệm tích hợp trong lab là Codex ở nhánh 05-multi-agent. Chỉ nhập sau khi cả hai phiên kết thúc, mỗi nhánh thay đổi đúng một đường dẫn và qua kiểm tra chung. Lỗi thì dừng và báo, không tự giao lại.
+
+Dự kiến tổng token bằng 1,3–2 lần một phiên đọc cả hai nguồn. Một phiên nhận chung hai nguồn có thể suy luận sai quan hệ giữa hai trạng thái. Hai phiên chỉ phân loại từng nguồn rồi code so sánh. Chấm exact match với 6 nhãn đã chốt trong team.py, đo cả số bản ghi cần kiểm tra, số ca cần người phân xử và thời gian kiểm tra tự động. Cùng trần 320 token mỗi đơn. So thêm phương án Python thuần với dữ liệu có cấu trúc để tránh kết luận quá mức.
