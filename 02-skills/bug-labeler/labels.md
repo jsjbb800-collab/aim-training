@@ -7,4 +7,4 @@
 | UI | lệch, méo, chồng, mất màu | Logo méo |
 | UNKNOWN | Chưa có dấu hiệu trên | Trang có vấn đề |
 
-Bản thử chỉ khớp cụm từ, nên “không chậm” có thể bị hiểu nhầm. Cần đọc lại câu khi có phủ định. Không suy ra độ nghiêm trọng từ nhãn.
+Bản thử chỉ khớp cụm từ, đã loại riêng cụm “không chậm”. Cần đọc lại câu khi có phủ định. Không suy ra độ nghiêm trọng từ nhãn.

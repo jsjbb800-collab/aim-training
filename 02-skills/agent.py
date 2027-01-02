@@ -27,6 +27,7 @@ def run(text, fault=0):
         raise ValueError("Invalid skill package")
     print("CALL",name,"| loaded",name+"/SKILL.md")
     ticket = text.casefold().partition(":")[2]
+    ticket = ticket.replace("không chậm", " ")
     label = next((k for k,v in SIGNS.items() if any(w in ticket for w in v)), "UNKNOWN")
     for attempt in (1,2):
         raw = json.dumps({"type" if attempt <= fault else "label":label})
